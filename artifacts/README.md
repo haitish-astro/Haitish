@@ -17,6 +17,7 @@ Use this folder for source materials that should appear on the portfolio later.
 - `projects/suparna-bio-inspired-uavs/` - SUPARNA wing morphing design research, figures, drafts, and prototypes.
 - `projects/laser-propulsion/` - laser propulsion research notes, plots, presentations, and supporting files.
 - `projects/paver-canopy/` - Eagle Flight Research Center PAVER fairing/canopy design artifacts.
+- `projects/medusa/` - Senior design capstone (Project M.E.DU.S.A. Mars mission) figures from the final report.
 - `projects/launch-vehicle/` - EGR101 launch vehicle files, drawings, calculations, and reports.
 - `projects/alarm-clock-design/` - Graphical Communications alarm clock CAD, drawings, and design notes.
 

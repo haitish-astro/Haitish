@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Project M.E.DU.S.A. Mars Mission | Haitish Gandhi</title>
+    <meta name="description" content="A Mars lander and orbiter mission concept to study electrostatic dust storms, with systems design across the orbiter and lander subsystems.">
+    <meta name="theme-color" content="#0d0b1e">
+    <meta name="color-scheme" content="dark light">
+    <link rel="canonical" href="https://www.haitish.com/projects/medusa.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Haitish Gandhi">
+    <meta property="og:title" content="Project M.E.DU.S.A. Mars Mission | Haitish Gandhi">
+    <meta property="og:description" content="A Mars lander and orbiter mission concept to study electrostatic dust storms, with systems design across the orbiter and lander subsystems.">
+    <meta property="og:url" content="https://www.haitish.com/projects/medusa.html">
+    <meta property="og:image" content="https://www.haitish.com/assets/og-cover.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Haitish Gandhi — Aerospace Engineer">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Project M.E.DU.S.A. Mars Mission | Haitish Gandhi">
+    <meta name="twitter:description" content="A Mars lander and orbiter mission concept to study electrostatic dust storms, with systems design across the orbiter and lander subsystems.">
+    <meta name="twitter:image" content="https://www.haitish.com/assets/og-cover.jpg">
+    <link rel="icon" href="../assets/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="512x512" href="../assets/haitish-signature-icon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+    <script>(function(){try{var t=localStorage.getItem('haitish-theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#f3effc':'#0d0b1e'}catch(e){document.documentElement.setAttribute('data-theme','dark')}})()</script>
+    <link rel="preload" href="../assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/space-grotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../styles.css?v=20261218">
+    <link rel="stylesheet" href="../hydroquad.css?v=20261218">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <nav class="nav-shell" aria-label="Primary navigation">
+        <a class="brand" href="../index.html" aria-label="Haitish Gandhi, home">
+          <span class="brand-mark"><img src="../assets/haitish-signature-icon.png" alt="" width="40" height="40"></span>
+          <span>Haitish Gandhi</span>
+        </a>
+        <div class="nav-links" id="primary-nav">
+          <a href="../index.html">Home</a>
+          <a href="../professional.html">Professional</a>
+          <a href="../about.html">About</a>
+          <a href="../projects.html" aria-current="page">Projects</a>
+          <a href="../everyday.html">Everyday</a>
+          <a href="../contact.html">Contact</a>
+        </div>
+        <div class="nav-actions">
+          <button class="theme-toggle" type="button" aria-label="Switch to light theme">
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+            <span class="nav-toggle-line"></span>
+            <span class="nav-toggle-line"></span>
+            <span class="nav-toggle-line"></span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main" class="hdq-case">
+<section class="page-hero">
+        <div class="hero-canvas" data-scene="ambient" aria-hidden="true"></div>
+<div class="section-inner">
+<a class="breadcrumb" href="../projects.html">Projects</a><p class="eyebrow">
+Senior Design Capstone / Mars Mission Systems</p>
+<h1>
+Project M.E.DU.S.A.</h1>
+<p>
+Mars Electrostatic DUst Storm Analyzer: a Phase&nbsp;A Mars mission concept that pairs a surface lander with an orbiter to study the electric side of Martian dust storms. I was a systems design engineer on the orbiter and on the lander's subsystems.</p>
+<div class="hdq-hero-actions">
+<a class="button button-primary" href="#role">My role <span class="arrow" aria-hidden="true">&#8595;</span></a>
+<a class="button button-secondary" href="#architecture">Mission architecture</a>
+</div>
+</div>
+</section>
+<div class="section-inner">
+<dl class="hdq-metrics" aria-label="Project at a glance">
+<div>
+<dt>Flight elements</dt><dd>2 <span>orbiter + lander</span></dd></div>
+<div>
+<dt>Orbiter end-of-life power</dt><dd>1,050 <span>W</span></dd></div>
+<div>
+<dt>Lander MMRTG output</dt><dd>110 <span>W continuous</span></dd></div>
+<div>
+<dt>Estimated mission cost</dt><dd>$690 <span>M with reserves</span></dd></div>
+</dl>
+<nav class="hdq-contents" aria-label="Case study sections">
+<a href="#overview">Overview</a><a href="#role">My role</a><a href="#architecture">Architecture</a><a href="#orbiter">Orbiter</a><a href="#lander">Lander</a><a href="#launch">Launch</a><a href="#interfaces">Interfaces</a><a href="#takeaways">Takeaways</a></nav>
+</div>
+
+<section class="section section-white" id="overview">
+<div class="section-inner">
+<div class="hdq-split">
+<div>
+<p class="eyebrow">
+01 / overview</p>
+<h2>
+Measure the storm from the ground and from orbit.</h2>
+<figure class="hdq-patch">
+<img src="../artifacts/projects/medusa/mission-patch.webp" alt="M.E.DU.S.A. mission patch showing a Medusa figure, a Mars lander, and an orbiter over a dust storm" width="549" height="678" loading="lazy" decoding="async">
+</figure>
+</div>
+<div class="hdq-prose">
+<p>
+Dust storms are one of the biggest operational hazards on Mars. They cut solar power, swing temperatures, blind optics, and may charge exposed surfaces. Orbital imagery shows how storms grow, but the electrostatic behavior of dust near the surface is still only partly understood.</p>
+<p>
+M.E.DU.S.A. closes that gap with two spacecraft. A stationary lander at Amazonis Planitia measures electric fields, dust lifting, pressure, temperature, wind, and radiation. An orbiter watches the regional storm, stores and prioritizes the data, and relays everything to Earth through the Deep Space Network.</p>
+<p>
+Over the senior design year, our six-person team took the concept from mission idea to an integrated Phase&nbsp;A baseline. The package covers communications, power, thermal, launch packaging, CAD and mass properties, interface control, GNC, ground transportation, space law, and a full mission budget.</p>
+<p class="hdq-note">
+This is an academic mission concept and design study. No hardware was built or flown.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section section-light" id="role">
+<div class="section-inner">
+<div class="hdq-split">
+<div>
+<p class="eyebrow">
+02 / my role</p>
+<h2>
+Systems design for the orbiter and the lander's subsystems.</h2>
+</div>
+<div class="hdq-prose">
+<p>
+I worked as a systems design engineer across both flight elements. On the orbiter, that meant looking at the whole satellite: how avionics, communications, power, propulsion, thermal, and the science payload fit, connect, and share resources. On the lander, I focused on the subsystems inside the chassis and on its deck, and on how they depend on one another.</p>
+<p>
+Most of the work was making sure a decision in one subsystem still made sense everywhere else. A power choice changes the thermal design. A packaging choice changes the launch fit. An interface change has to show up in every document that depends on it.</p>
+</div>
+</div>
+<div class="hdq-role">
+<article>
+<span>Orbiter</span>
+<h3>Whole-satellite design</h3>
+<p>Subsystem allocation, CAD layout, and the mass-properties picture, including how the propellant system pulls the center of mass off axis.</p>
+</article>
+<article>
+<span>Lander</span>
+<h3>Subsystem arrangement</h3>
+<p>Avionics bay, flight computer, power control, and science deck layout around an MMRTG power and thermal baseline.</p>
+</article>
+<article>
+<span>System</span>
+<h3>Interfaces and integration</h3>
+<p>Keeping power, data, thermal, and launch-vehicle interfaces consistent across the block diagrams, budgets, and drawings.</p>
+</article>
+</div>
+</div>
+</section>
+
+<section class="section section-white" id="architecture">
+<div class="section-inner">
+<div class="hdq-split">
+<div>
+<p class="eyebrow">
+03 / architecture</p>
+<h2>
+One lander, one orbiter, one relay chain.</h2>
+</div>
+<div class="hdq-prose">
+<p>
+The lander monitors its surroundings continuously. During relay passes it sends science data and high-priority hazard alerts up to the orbiter over UHF. The orbiter stores, prioritizes, and forwards everything to Earth, and passes commands back down when needed.</p>
+<p>
+Splitting the mission this way lets each spacecraft do what it is best at. The lander gets close-up surface measurements. The orbiter supplies regional storm context and a reliable link home.</p>
+</div>
+</div>
+<figure class="hdq-wide-figure">
+<a href="../artifacts/projects/medusa/comms-architecture.webp" aria-label="Open full-size figure"><img src="../artifacts/projects/medusa/comms-architecture.webp" alt="Communications architecture: lander UHF link at 8 to 256 kbps to the orbiter, which links to Earth through high-gain, medium-gain and UHF antennas" width="1549" height="1109" loading="lazy" decoding="async"></a><figcaption>
+Communications architecture from the final report. Lander to orbiter over UHF at 8&ndash;256 kbps; orbiter to Earth through the high-gain antenna at 0.5&ndash;5 Mbps.</figcaption>
+</figure>
+<div class="hdq-table-wrap">
+<table>
+<caption>
+Link budget summary from the final report (preliminary analysis)</caption>
+<thead>
+<tr>
+<th scope="col">Link</th><th scope="col">Distance</th><th scope="col">What it means</th></tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Lander to orbiter</th><td>~400 km</td><td>A short UHF relay hop. Total path loss of about 140 dB, rated medium difficulty with high reliability.</td></tr>
+<tr>
+<th scope="row">Orbiter to Earth (DSN)</th><td>~2.25 &times; 10<sup>8</sup> km</td><td>The deep-space link. Total loss of about 280 dB, which is why the orbiter carries a high-gain dish and relies on DSN-class ground antennas.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="section section-light" id="orbiter">
+<div class="section-inner">
+<div class="hdq-split">
+<div>
+<p class="eyebrow">
+04 / orbiter</p>
+<h2>
+A compact bus, balanced around its heaviest parts.</h2>
+</div>
+<div class="hdq-prose">
+<p>
+The orbiter uses a 2.30 &times; 2.30 &times; 1.52 m bus with deployable solar arrays based on the Mars Odyssey design. The arrays generate about 1,500 W at the start of the mission and an estimated 1,050 W at end of life, enough to run communications, science, thermal control, and attitude control on a regulated 28 V bus.</p>
+<p>
+In the CAD model, the center of mass sits close to center on the X and Z axes but shifts about 129 mm along Y. The propellant system causes that shift because it is grouped on one side for plumbing and safety. That offset matters for attitude control, and it moves again as fuel is used. The report flags rebalancing the layout and tracking propellant-driven changes as follow-on work.</p>
+</div>
+</div>
+<figure class="hdq-wide-figure">
+<a href="../artifacts/projects/medusa/orbiter-render.webp" aria-label="Open full-size figure"><img src="../artifacts/projects/medusa/orbiter-render.webp" alt="CAD render of the M.E.DU.S.A. orbiter with gold-foil bus, high-gain antenna dish, and two deployed solar array wings" width="1600" height="957" loading="lazy" decoding="async"></a><figcaption>
+Orbiter CAD model with arrays deployed. A CAD visualization from the team report, not flight hardware.</figcaption>
+</figure>
+<div class="hdq-figure-pair">
+<figure>
+<a href="../artifacts/projects/medusa/orbiter-power-tree.webp" aria-label="Open full-size figure"><img src="../artifacts/projects/medusa/orbiter-power-tree.webp" alt="Orbiter power distribution tree from the 1500 W solar array through power conditioning to each subsystem" width="1582" height="1442" loading="lazy" decoding="async"></a><figcaption>
+Orbiter power distribution, from the solar arrays through conditioning and the 28 V bus to each subsystem.</figcaption>
+</figure>
+<figure>
+<a href="../artifacts/projects/medusa/orbiter-thermal.webp" aria-label="Open full-size figure"><img src="../artifacts/projects/medusa/orbiter-thermal.webp" alt="Orbiter thermal control heat flow diagram showing solar input, Mars infrared, radiators, and heaters" width="880" height="683" loading="lazy" decoding="async"></a><figcaption>
+Orbiter heat flow. Hot case: 590 W/m&sup2; sunlight plus Mars IR and albedo. Cold case: eclipse with a deep-space sink.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<section class="section section-white" id="lander">
+<div class="section-inner">
+<div class="hdq-split">
+<div>
+<p class="eyebrow">
+05 / lander</p>
+<h2>
+Built to keep working through night and dust.</h2>
+</div>
+<div class="hdq-prose">
+<p>
+The lander is a square chassis about 1.8 &times; 1.8 &times; 1.4 m on four legs with circular footpads, with a preliminary mass of 280 kg. The science instruments sit on the upper deck. The avionics bay, flight computer, power control unit, and batteries are inside the chassis.</p>
+<p>
+Its power source is a Multi-Mission Radioisotope Thermoelectric Generator (MMRTG) producing a steady 110 W, about 2,639 Wh per sol. Always-on loads average 64 W, and intermittent science, communications, and heaters add about 54 W. Scheduling those intermittent loads around the steady baseline means the lander does not depend on sunlight during dust storms or at night.</p>
+<p>
+The same MMRTG also anchors the thermal design. Its waste heat is routed into the avionics bay, so a cold-biased lander uses less heater power during Mars nights.</p>
+</div>
+</div>
+<figure class="hdq-wide-figure">
+<a href="../artifacts/projects/medusa/lander-drawing.webp" aria-label="Open full-size figure"><img src="../artifacts/projects/medusa/lander-drawing.webp" alt="Engineering drawing OSS-MED-LD-001 showing the M.E.DU.S.A. lander configuration and subsystems in multiple views" width="1536" height="1048" loading="lazy" decoding="async"></a><figcaption>
+Drawing OSS-MED-LD-001, lander configuration and subsystems. The solar arrays come from the preliminary layout; the next revision adds the MMRTG mounting.</figcaption>
+</figure>
+<div class="hdq-figure-pair">
+<figure>
+<a href="../artifacts/projects/medusa/lander-power-tree.webp" aria-label="Open full-size figure"><img src="../artifacts/projects/medusa/lander-power-tree.webp" alt="Lander power tree from the 110 W RTG through shunt regulation, 28 V bus, and power distribution unit to each subsystem" width="1600" height="1116" loading="lazy" decoding="async"></a><figcaption>
+Lander power tree: MMRTG to shunt regulation, the 28 V bus, and a PDU feeding each subsystem through DC-DC converters.</figcaption>
+</figure>
+<figure class="is-tall">
+<a href="../artifacts/projects/medusa/lander-thermal.webp" aria-label="Open full-size figure"><img src="../artifacts/projects/medusa/lander-thermal.webp" alt="Lander thermal heat flow diagram showing MMRTG waste heat warming the avionics bay and heaters protecting propellant tanks" width="510" height="721" loading="lazy" decoding="async"></a><figcaption>
+Lander heat flow. MMRTG waste heat keeps the avionics bay between &minus;20 and +35 &deg;C.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<section class="section section-light" id="launch">
+<div class="section-inner">
+<div class="hdq-split">
+<div>
+<p class="eyebrow">
+06 / launch</p>
+<h2>
+Check the fit, then report what doesn&rsquo;t fit.</h2>
+</div>
+<div class="hdq-prose">
+<p>
+Falcon 9 was selected for its flight heritage, launch cadence, and price. It can send about 4,020 kg on a Mars transfer trajectory for an estimated $74 million. The orbiter rides on a 1575 mm payload adapter with its arrays folded, in a stowed envelope of 4.00 &times; 2.80 &times; 2.93 m. Its full 13 m span only appears after separation.</p>
+<p>
+The fairing check found more than 3 m of height margin. It also found a real problem: the stowed box's 4.88 m corner diagonal is wider than the fairing's 4.60 m inner diameter. We reported that issue with two fixes, chamfering the panel corners or limiting panel depth, rather than leaving it out.</p>
+</div>
+</div>
+<figure class="hdq-wide-figure">
+<a href="../artifacts/projects/medusa/fairing-drawing.webp" aria-label="Open full-size figure"><img src="../artifacts/projects/medusa/fairing-drawing.webp" alt="Engineering drawing OSS-MED-LV-001 showing the stowed orbiter inside the Falcon 9 payload fairing with a clearance table" width="1800" height="1401" loading="lazy" decoding="async"></a><figcaption>
+Drawing OSS-MED-LV-001, orbiter launch configuration in the Falcon 9 fairing, with stack overview, side section, plan section, and clearance table.</figcaption>
+</figure>
+<div class="hdq-table-wrap">
+<table>
+<caption>
+Fairing envelope check from the final report (values in meters)</caption>
+<thead>
+<tr>
+<th scope="col">Check</th><th scope="col">Orbiter</th><th scope="col">Against the fairing</th></tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Width</th><td>4.00</td><td>4.60 m inner diameter, +0.30 m each side.</td></tr>
+<tr>
+<th scope="row">Depth</th><td>2.80</td><td>4.60 m inner diameter, +0.90 m each side.</td></tr>
+<tr>
+<th scope="row">Height with adapter</th><td>3.43</td><td>6.70 m cylinder section, +3.27 m of margin.</td></tr>
+<tr>
+<th scope="row">Corner diagonal</th><td>4.88</td><td>&minus;0.28 m against the 4.60 m diameter. Open item: chamfer panel corners or reduce panel depth.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="section section-white" id="interfaces">
+<div class="section-inner">
+<div class="hdq-split">
+<div>
+<p class="eyebrow">
+07 / interfaces</p>
+<h2>
+Every connection gets an owner and a number.</h2>
+</div>
+<div class="hdq-prose">
+<p>
+The orbiter's interface control document has more than 80 numbered interfaces across seven areas: avionics, communications, power, science payload, thermal and radiation, propulsion, and the Falcon 9 launch-vehicle interface. Each entry records what crosses the boundary and which subsystem owns it.</p>
+<p>
+That structure kept the team's work consistent. When a subsystem changed, its interfaces showed exactly which other documents and teams needed to know.</p>
+</div>
+</div>
+<div class="hdq-figure-pair">
+<figure>
+<a href="../artifacts/projects/medusa/avionics-icd.webp" aria-label="Open full-size figure"><img src="../artifacts/projects/medusa/avionics-icd.webp" alt="Avionics interface block diagram linking the on-board computer to data storage, communications, payload, power, and thermal subsystems through numbered interfaces" width="1304" height="959" loading="lazy" decoding="async"></a><figcaption>
+Avionics interface diagram. Each connection maps to a numbered ICD entry.</figcaption>
+</figure>
+<figure>
+<a href="../artifacts/projects/medusa/launch-interface.webp" aria-label="Open full-size figure"><img src="../artifacts/projects/medusa/launch-interface.webp" alt="Launch vehicle interface block diagram from Falcon 9 through the payload adapter and clampband separation system to the orbiter subsystems" width="630" height="544" loading="lazy" decoding="async"></a><figcaption>
+Falcon 9 to orbiter interface: payload adapter, clampband separation, and the loads, signals, and environments that cross it.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<section class="section section-light" id="takeaways">
+<div class="section-inner">
+<div class="hdq-split">
+<div>
+<p class="eyebrow">
+08 / takeaways</p>
+<h2>
+A credible baseline with honest open items.</h2>
+</div>
+<div class="hdq-prose">
+<p>
+The final package shows feasible paths for communications, power, thermal survival, launch packaging, transportation to the launch pad, regulatory compliance, and cost. The mission budget comes to about $690 million: a $600 million baseline plus 5% management reserve and 10% contingency.</p>
+<p>
+The report also records where the design still needs work: tightening the lander's power operations, closing mode-by-mode communication margins, rebalancing mass, fixing the fairing corner fit, and updating the lander drawing to show the MMRTG.</p>
+<p>
+For me, M.E.DU.S.A. was systems engineering at full scale. Most of the work was making two spacecraft, dozens of interfaces, and a team of six agree with each other, and saying clearly where they did not yet.</p>
+</div>
+</div>
+<div class="hdq-takeaway">
+<p>
+Tools across the team: CATIA, SolidWorks, MATLAB, STK, and ANSYS. Products: functional block diagrams, link, power, and thermal budgets, launch and lander drawings, CAD mass properties, an interface control document, and a mission budget.</p>
+</div>
+</div>
+</section>
+<section class="section section-white">
+<div class="section-inner">
+<a class="button button-secondary" href="../projects.html">Explore more projects</a></div>
+</section>
+</main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>
+          <strong>Haitish Gandhi</strong>
+          <span>Aerospace Engineering Portfolio &middot; &copy; <span data-year>2026</span></span>
+        </div>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="../index.html">Home</a>
+          <a href="../professional.html">Professional</a>
+          <a href="../about.html">About</a>
+          <a href="../projects.html">Projects</a>
+          <a href="../everyday.html">Everyday</a>
+          <a href="../contact.html">Contact</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script src="../scripts/main.js?v=20261218" defer></script>
+  </body>
+</html>

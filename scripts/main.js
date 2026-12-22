@@ -102,7 +102,7 @@
   /* ---------- Theme ---------- */
   const THEME_KEY = "haitish-theme";
   const themeMeta = document.querySelector('meta[name="theme-color"]');
-  const themeColors = { dark: "#060a12", light: "#eaeff7" };
+  const themeColors = { dark: "#0d0b1e", light: "#f3effc" };
 
   const readStoredTheme = () => {
     try {
@@ -537,6 +537,204 @@
     } else {
       window.setTimeout(start, 200);
     }
+  }
+
+  /* ---------- Seasonal snowfall (Dec–Feb, toggleable) ----------
+     A single 2D canvas of soft flakes and a few tiny crystals. Skipped entirely
+     for reduced motion and data saver; `?snow=1` forces it on outside winter. */
+  const SNOW_KEY = "haitish-snow";
+  const month = new Date().getMonth();
+  const winter = month === 11 || month <= 1 || /[?&]snow=1\b/.test(location.search);
+  const navActions = document.querySelector(".nav-actions");
+
+  if (winter && !motionQuery.matches && !saveData && navActions) {
+    const readSnowPref = () => {
+      try {
+        return localStorage.getItem(SNOW_KEY) !== "off";
+      } catch {
+        return true;
+      }
+    };
+
+    const canvas = document.createElement("canvas");
+    canvas.className = "snowfall";
+    canvas.setAttribute("aria-hidden", "true");
+    document.body.append(canvas);
+    const ctx = canvas.getContext("2d");
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "snow-toggle";
+    button.innerHTML =
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><g class="snow-flake"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/>' +
+      '<path d="M9.5 3.5 12 6l2.5-2.5M9.5 20.5 12 18l2.5 2.5M3.9 10.4l3.4-.9-.9-3.4M20.1 13.6l-3.4.9.9 3.4M3.9 13.6l3.4.9-.9 3.4M20.1 10.4l-3.4-.9.9-3.4"/></g>' +
+      '<path class="snow-off" d="M4 4l16 16"/></svg>';
+    navActions.insertBefore(button, navActions.firstChild);
+
+    /* Pre-rendered sprites keep each frame to cheap drawImage calls. */
+    const makeSprite = (draw) => {
+      const sprite = document.createElement("canvas");
+      sprite.width = sprite.height = 64;
+      draw(sprite.getContext("2d"));
+      return sprite;
+    };
+    let sprites = null;
+    const buildSprites = () => {
+      const light = root.getAttribute("data-theme") === "light";
+      const core = light ? "rgba(140, 118, 220, 0.95)" : "rgba(255, 255, 255, 0.95)";
+      const halo = light ? "rgba(140, 118, 220, 0)" : "rgba(226, 216, 255, 0)";
+      sprites = {
+        soft: makeSprite((c) => {
+          const g = c.createRadialGradient(32, 32, 0, 32, 32, 32);
+          g.addColorStop(0, core);
+          g.addColorStop(0.35, light ? "rgba(140, 118, 220, 0.55)" : "rgba(244, 238, 255, 0.6)");
+          g.addColorStop(1, halo);
+          c.fillStyle = g;
+          c.fillRect(0, 0, 64, 64);
+        }),
+        crystal: makeSprite((c) => {
+          c.translate(32, 32);
+          c.strokeStyle = core;
+          c.lineCap = "round";
+          c.lineWidth = 3.2;
+          c.shadowColor = light ? "rgba(140, 118, 220, 0.5)" : "rgba(226, 216, 255, 0.9)";
+          c.shadowBlur = 6;
+          for (let arm = 0; arm < 6; arm += 1) {
+            c.beginPath();
+            c.moveTo(0, 0);
+            c.lineTo(0, -24);
+            c.moveTo(0, -14);
+            c.lineTo(-7, -20);
+            c.moveTo(0, -14);
+            c.lineTo(7, -20);
+            c.stroke();
+            c.rotate(Math.PI / 3);
+          }
+        })
+      };
+    };
+    buildSprites();
+    new MutationObserver(buildSprites).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+
+    let width = 0;
+    let height = 0;
+    let flakes = [];
+    const spawn = (anywhere) => {
+      const crystal = Math.random() < 0.12;
+      const size = crystal ? 7 + Math.random() * 6 : 1.6 + Math.pow(Math.random(), 2.2) * 5.5;
+      return {
+        x: Math.random() * width,
+        y: anywhere ? Math.random() * height : -20 - Math.random() * 60,
+        size,
+        crystal,
+        fall: 18 + size * 5 + Math.random() * 14, /* px per second: bigger flakes fall a bit faster */
+        sway: 8 + Math.random() * 22,
+        swaySpeed: 0.4 + Math.random() * 0.8,
+        phase: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.8,
+        angle: Math.random() * Math.PI,
+        alpha: crystal ? 0.75 + Math.random() * 0.25 : 0.35 + Math.random() * 0.55
+      };
+    };
+
+    const resize = () => {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      const target = Math.round(Math.min(Math.max((width * height) / 14000, 28), 120));
+      while (flakes.length < target) {
+        flakes.push(spawn(true));
+      }
+      flakes.length = target;
+    };
+
+    let wind = 0;
+    let windTarget = 0;
+    window.addEventListener(
+      "pointermove",
+      (event) => {
+        windTarget = ((event.clientX / Math.max(width, 1)) - 0.5) * 24;
+      },
+      { passive: true }
+    );
+
+    let raf = 0;
+    let last = 0;
+    let running = false;
+    const frame = (now) => {
+      raf = 0;
+      const dt = Math.min((now - (last || now)) / 1000, 0.05);
+      last = now;
+      wind += (windTarget - wind) * 0.02;
+      ctx.clearRect(0, 0, width, height);
+      for (const f of flakes) {
+        f.phase += f.swaySpeed * dt;
+        f.y += f.fall * dt;
+        f.x += (Math.sin(f.phase) * f.sway * 0.6 + wind) * dt;
+        f.angle += f.spin * dt;
+        if (f.y > height + 20 || f.x < -30 || f.x > width + 30) {
+          Object.assign(f, spawn(false));
+        }
+        const d = f.size * 2;
+        ctx.globalAlpha = f.alpha;
+        if (f.crystal) {
+          ctx.save();
+          ctx.translate(f.x, f.y);
+          ctx.rotate(f.angle);
+          ctx.drawImage(sprites.crystal, -d / 2, -d / 2, d, d);
+          ctx.restore();
+        } else {
+          ctx.drawImage(sprites.soft, f.x - d / 2, f.y - d / 2, d, d);
+        }
+      }
+      ctx.globalAlpha = 1;
+      if (running && !document.hidden) {
+        raf = window.requestAnimationFrame(frame);
+      }
+    };
+
+    const setSnow = (on, remember) => {
+      running = on;
+      button.setAttribute("aria-pressed", String(on));
+      button.setAttribute("aria-label", on ? "Turn snowfall off" : "Turn snowfall on");
+      button.title = on ? "Snowfall on" : "Snowfall off";
+      canvas.classList.toggle("is-on", on);
+      if (remember) {
+        try {
+          localStorage.setItem(SNOW_KEY, on ? "on" : "off");
+        } catch {
+          /* the choice simply lasts for this page */
+        }
+      }
+      if (on) {
+        if (!width) {
+          resize();
+        }
+        if (!raf) {
+          last = 0;
+          raf = window.requestAnimationFrame(frame);
+        }
+      } else if (raf) {
+        window.cancelAnimationFrame(raf);
+        raf = 0;
+        window.setTimeout(() => !running && ctx.clearRect(0, 0, width, height), 1300);
+      }
+    };
+
+    button.addEventListener("click", () => setSnow(!running, true));
+    window.addEventListener("resize", () => running && resize());
+    document.addEventListener("visibilitychange", () => {
+      if (running && !document.hidden && !raf) {
+        last = 0;
+        raf = window.requestAnimationFrame(frame);
+      }
+    });
+    motionQuery.addEventListener("change", (event) => event.matches && setSnow(false, false));
+
+    setSnow(readSnowPref(), false);
   }
 
   /* With no intro, let web fonts settle (briefly) so headings animate in with the right glyphs. */

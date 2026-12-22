@@ -2,6 +2,16 @@
 
 Only selected technical figures are public. Original PDFs are not included: they contain team contact information and, in the NASA proposal, private invention-disclosure forms.
 
+## M.E.DU.S.A. (senior design capstone)
+
+- All figures come from "MEDUSA Final Report - Complete" (December 2026): team-made diagrams, drawings, and CAD only. Vendor product photos in the report were deliberately left out.
+- `mission-patch`: team mission patch (cover). `orbiter-render`: orbiter CAD, Section 14.
+- `comms-architecture`: Section 9. `orbiter-power-tree`, `lander-power-tree`: Section 10. `orbiter-thermal`, `lander-thermal`: Figures 7-8 (Section 13).
+- `fairing-drawing`: drawing OSS-MED-LV-001 (Figure 5). `lander-drawing`: drawing OSS-MED-LD-001 (Figure 6).
+- `avionics-icd`, `launch-interface`: Section 15 interface diagrams.
+- Haitish's role (systems design engineer for the orbiter and lander subsystems) is as stated by Haitish. Teammate names are intentionally not published.
+- All values are preliminary Phase A analysis results, not flight measurements.
+
 ## Launch vehicle
 
 - `launch-vehicle/assembly.webp`: concept rendering, final report page 52.
