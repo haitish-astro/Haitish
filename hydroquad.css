@@ -55,7 +55,7 @@
   font-weight: 600;
   transition: border-color 200ms ease, color 200ms ease, transform 300ms var(--ease);
 }
-.hdq-contents a:hover { border-color: rgba(255, 143, 184, 0.6); color: var(--text); transform: translateY(-1px); }
+.hdq-contents a:hover { border-color: rgba(125, 195, 255, 0.6); color: var(--text); transform: translateY(-1px); }
 .hdq-case section[id] { scroll-margin-top: 100px; }
 
 .hdq-split { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(2rem, 5vw, 4.5rem); }
@@ -96,7 +96,7 @@
   padding: 1.3rem 1.6rem;
   border-left: 3px solid var(--orange);
   border-radius: 0 var(--radius) var(--radius) 0;
-  background: linear-gradient(90deg, rgba(255, 143, 184, 0.1), transparent);
+  background: linear-gradient(90deg, rgba(125, 195, 255, 0.1), transparent);
 }
 .hdq-takeaway p { margin: 0; color: var(--text-2); line-height: 1.8; }
 
@@ -104,8 +104,8 @@
 .hdq-test-grid figure { max-width: 340px; justify-self: end; }
 .hdq-bar-row { display: grid; grid-template-columns: 1fr auto; gap: 0.6rem 1rem; margin: 1.4rem 0; font-size: 0.95rem; }
 .hdq-bar { grid-column: 1 / -1; height: 12px; overflow: hidden; border: 1px solid var(--line); border-radius: 999px; background: var(--chip-bg); }
-.hdq-bar span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #564d78, #a59cc4); }
-.hdq-bar-measured span { background: linear-gradient(90deg, var(--orange-deep), var(--orange-2)); box-shadow: 0 0 16px rgba(255, 143, 184, 0.5); }
+.hdq-bar span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #4a5a78, #9fb0c8); }
+.hdq-bar-measured span { background: linear-gradient(90deg, var(--orange-deep), var(--orange-2)); box-shadow: 0 0 16px rgba(125, 195, 255, 0.5); }
 
 /* Two figures side by side (MEDUSA orbiter/lander comparisons). */
 .hdq-figure-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2.4vw, 1.6rem); max-width: 1120px; margin: 2.2rem auto 0; align-items: start; }
@@ -120,7 +120,7 @@
 .hdq-figure-pair .is-tall img { max-height: 560px; object-fit: contain; background: #fff; }
 
 /* Mission patch beside the overview copy. */
-.hdq-patch { max-width: 300px; justify-self: center; align-self: start; filter: drop-shadow(0 24px 40px rgba(150, 122, 255, 0.35)); }
+.hdq-patch { max-width: 300px; justify-self: center; align-self: start; filter: drop-shadow(0 24px 40px rgba(86, 140, 255, 0.35)); }
 .hdq-patch img { border-radius: 0 !important; }
 
 /* Role callout: what I owned on a team project. */

@@ -102,7 +102,7 @@
   /* ---------- Theme ---------- */
   const THEME_KEY = "haitish-theme";
   const themeMeta = document.querySelector('meta[name="theme-color"]');
-  const themeColors = { dark: "#0d0b1e", light: "#f3effc" };
+  const themeColors = { dark: "#070d1a", light: "#edf2f8" };
 
   const readStoredTheme = () => {
     try {
@@ -581,13 +581,13 @@
     let sprites = null;
     const buildSprites = () => {
       const light = root.getAttribute("data-theme") === "light";
-      const core = light ? "rgba(140, 118, 220, 0.95)" : "rgba(255, 255, 255, 0.95)";
-      const halo = light ? "rgba(140, 118, 220, 0)" : "rgba(226, 216, 255, 0)";
+      const core = light ? "rgba(84, 124, 186, 0.95)" : "rgba(255, 255, 255, 0.95)";
+      const halo = light ? "rgba(84, 124, 186, 0)" : "rgba(214, 234, 255, 0)";
       sprites = {
         soft: makeSprite((c) => {
           const g = c.createRadialGradient(32, 32, 0, 32, 32, 32);
           g.addColorStop(0, core);
-          g.addColorStop(0.35, light ? "rgba(140, 118, 220, 0.55)" : "rgba(244, 238, 255, 0.6)");
+          g.addColorStop(0.35, light ? "rgba(84, 124, 186, 0.55)" : "rgba(236, 246, 255, 0.6)");
           g.addColorStop(1, halo);
           c.fillStyle = g;
           c.fillRect(0, 0, 64, 64);
@@ -597,7 +597,7 @@
           c.strokeStyle = core;
           c.lineCap = "round";
           c.lineWidth = 3.2;
-          c.shadowColor = light ? "rgba(140, 118, 220, 0.5)" : "rgba(226, 216, 255, 0.9)";
+          c.shadowColor = light ? "rgba(84, 124, 186, 0.5)" : "rgba(214, 234, 255, 0.9)";
           c.shadowBlur = 6;
           for (let arm = 0; arm < 6; arm += 1) {
             c.beginPath();

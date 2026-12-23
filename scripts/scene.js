@@ -7,9 +7,9 @@
    resolution automatically if frames run slow. */
 import * as THREE from "../assets/three.module.min.js";
 
-const ROSE = [1.0, 0.62, 0.76]; // rose
-const CYAN = [0.62, 0.76, 1.0]; // periwinkle
-const BLUE = [0.66, 0.56, 1.0]; // lilac
+const ICE = [0.55, 0.8, 1.0]; // ice blue
+const CYAN = [0.5, 0.88, 1.0]; // glacier cyan
+const BLUE = [0.42, 0.6, 1.0]; // deep blue
 const WHITE = [0.9, 0.95, 1.0];
 
 const POINT_VERT = /* glsl */ `
@@ -151,7 +151,7 @@ export function mountScene(host) {
 
   /* ----- starfield + dust ----- */
   const starMaterial = pointMaterial({ scale: 46, twinkle: 1 });
-  const starColors = [WHITE, WHITE, WHITE, BLUE, CYAN, ROSE];
+  const starColors = [WHITE, WHITE, WHITE, BLUE, CYAN, ICE];
   const stars = buildPoints({
     count: orbitMode ? (lowPower ? 700 : 1100) : 520,
     place: (arr, o) => {
@@ -179,7 +179,7 @@ export function mountScene(host) {
     },
     size: () => rand(12, 42),
     alpha: () => rand(0.03, 0.11),
-    color: () => (Math.random() > 0.5 ? ROSE : BLUE),
+    color: () => (Math.random() > 0.5 ? ICE : BLUE),
     material: dustMaterial
   });
   scene.add(dust);
@@ -189,7 +189,7 @@ export function mountScene(host) {
   scene.add(core);
 
   const wireMaterial = new THREE.LineBasicMaterial({
-    color: 0x9a86ff,
+    color: 0x6f9dff,
     transparent: true,
     opacity: 0.26,
     blending: THREE.AdditiveBlending,
@@ -200,7 +200,7 @@ export function mountScene(host) {
   core.add(wire);
 
   const wireInnerMaterial = wireMaterial.clone();
-  wireInnerMaterial.color.set(0xff8fb8);
+  wireInnerMaterial.color.set(0x7cc4ff);
   wireInnerMaterial.opacity = 0.2;
   const wireInner = new THREE.LineSegments(
     new THREE.WireframeGeometry(new THREE.OctahedronGeometry(1.15, 1)),
@@ -215,20 +215,20 @@ export function mountScene(host) {
     },
     size: () => 340,
     alpha: () => 0.16,
-    color: () => ROSE,
+    color: () => ICE,
     material: pointMaterial({ scale: 11, opacity: 1 })
   });
   core.add(halo);
 
   const ringDefs = orbitMode
     ? [
-        { radius: 2.75, rot: [1.15, 0.15, 0.3], speed: 0.42, color: 0xff8fb8, vec: ROSE, opacity: 0.55, tag: "GNC" },
-        { radius: 3.55, rot: [1.35, -0.3, -0.55], speed: -0.3, color: 0x8fb8ff, vec: CYAN, opacity: 0.42, tag: "Systems" },
-        { radius: 4.15, rot: [0.95, 0.4, 0.9], speed: 0.2, color: 0xc7b8ff, vec: BLUE, opacity: 0.3, tag: "CFD" }
+        { radius: 2.75, rot: [1.15, 0.15, 0.3], speed: 0.42, color: 0x7cc4ff, vec: ICE, opacity: 0.55, tag: "GNC" },
+        { radius: 3.55, rot: [1.35, -0.3, -0.55], speed: -0.3, color: 0x7fdcff, vec: CYAN, opacity: 0.42, tag: "Systems" },
+        { radius: 4.15, rot: [0.95, 0.4, 0.9], speed: 0.2, color: 0xbcd8ff, vec: BLUE, opacity: 0.3, tag: "CFD" }
       ]
     : [
-        { radius: 2.9, rot: [1.2, 0.2, 0.4], speed: 0.32, color: 0xff8fb8, vec: ROSE, opacity: 0.5 },
-        { radius: 3.9, rot: [1.0, -0.35, -0.6], speed: -0.22, color: 0x9a86ff, vec: BLUE, opacity: 0.32 }
+        { radius: 2.9, rot: [1.2, 0.2, 0.4], speed: 0.32, color: 0x7cc4ff, vec: ICE, opacity: 0.5 },
+        { radius: 3.9, rot: [1.0, -0.35, -0.6], speed: -0.22, color: 0x6f9dff, vec: BLUE, opacity: 0.32 }
       ];
 
   const bodyMaterial = pointMaterial({ scale: 10.5, opacity: 1 });
@@ -263,7 +263,7 @@ export function mountScene(host) {
   const arcLine = new THREE.Line(
     new THREE.BufferGeometry().setFromPoints(arcCurve.getPoints(140)),
     new THREE.LineDashedMaterial({
-      color: 0xff8fb8,
+      color: 0x7cc4ff,
       dashSize: 0.16,
       gapSize: 0.2,
       transparent: true,
@@ -275,7 +275,7 @@ export function mountScene(host) {
   );
   arcLine.computeLineDistances();
   core.add(arcLine);
-  const marker = createBody({ material: bodyMaterial, trailCount: 30, headSize: 22, color: ROSE });
+  const marker = createBody({ material: bodyMaterial, trailCount: 30, headSize: 22, color: ICE });
   core.add(marker.points);
 
   /* ----- floating labels pinned to satellites (orbit mode) ----- */
