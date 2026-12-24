@@ -2719,6 +2719,535 @@ html.intro-active body {
   }
 }
 
+/* ==========================================================================
+   Founder edition: quiet-luxury surfaces, a living "aura" (breathing glow
+   and slow-turning propellers) and slower cinematic motion. Layered on top
+   of everything above so it is easy to tune in one place.
+   ========================================================================== */
+:root {
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 22px;
+  --ease-lux: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root,
+.hero,
+.page-hero,
+.scope-dark {
+  --lux-btn: linear-gradient(180deg, #ffffff 0%, #dce7f4 100%);
+  --lux-btn-ink: #06101f;
+  --lux-btn-glow: rgba(160, 205, 255, 0.45);
+  --lux-hair: rgba(238, 244, 251, 0.3);
+}
+
+:root[data-theme="light"] {
+  --lux-btn: linear-gradient(180deg, #1b2d4b 0%, #08111f 100%);
+  --lux-btn-ink: #f2f7fc;
+  --lux-btn-glow: rgba(20, 45, 90, 0.32);
+  --lux-hair: rgba(12, 22, 38, 0.3);
+}
+
+.section-heading h2 em,
+.page-hero h1 em,
+.hero h1 em {
+  font-style: normal;
+  color: var(--accent-ink);
+}
+
+/* Highlighted words carry the ice gradient (on each word, since they are split). */
+.section-heading h2 em .wi {
+  background-image: linear-gradient(115deg, #e4f3ff 0%, #9fd3ff 45%, #4f9cf0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+:root[data-theme="light"] .section-heading h2 em .wi {
+  background-image: linear-gradient(115deg, #1a5ea8 0%, #3f8fea 100%);
+}
+
+.eyebrow {
+  font-size: 0.7rem;
+  font-weight: 650;
+  letter-spacing: 0.28em;
+}
+
+.eyebrow::before {
+  width: 36px;
+}
+
+/* Navigation: tracked caps */
+.nav-links a {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Buttons: solid platinum primary, hairline secondary */
+.button {
+  min-height: 52px;
+  padding: 0.85rem 1.65rem;
+  font-size: 0.76rem;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: transform 500ms var(--ease-lux), translate 450ms var(--ease-lux), box-shadow 400ms ease, background 300ms ease, border-color 300ms ease, color 300ms ease;
+}
+
+.button-primary {
+  background: var(--lux-btn);
+  color: var(--lux-btn-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 18px 44px -18px var(--lux-btn-glow);
+}
+
+.button-primary:hover {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 24px 60px -16px var(--lux-btn-glow);
+}
+
+.button-secondary {
+  border-color: var(--lux-hair);
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.button-secondary:hover {
+  border-color: var(--text);
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+}
+
+.chip i {
+  width: 5px;
+  height: 5px;
+  border-radius: 0;
+  rotate: 45deg;
+}
+
+.destination {
+  min-height: 360px;
+}
+
+/* Section headings get a hairline that draws across as they arrive */
+.section-heading-row {
+  position: relative;
+  padding-bottom: clamp(1.4rem, 2.6vw, 2rem);
+}
+
+.section-heading-row::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--orange), var(--lux-hair) 30%, var(--line) 65%, transparent);
+  box-shadow: 0 0 12px rgba(125, 195, 255, 0.35);
+  content: "";
+  transform-origin: left;
+}
+
+.js .section-heading-row::after {
+  scale: 0 1;
+  transition: scale 1600ms var(--ease-lux) 250ms;
+}
+
+.js .section-heading-row.is-visible::after {
+  scale: 1 1;
+}
+
+/* Slower, longer reveals read as more deliberate */
+.js .reveal-item {
+  translate: 0 40px;
+}
+
+.reveal-item {
+  transition: opacity 1100ms var(--ease-lux), translate 1100ms var(--ease-lux);
+}
+
+.js .wi {
+  transition-duration: 1200ms;
+  transition-timing-function: var(--ease-lux);
+}
+
+/* ---------- Home hero: founder profile ---------- */
+.hero-home .hero-content {
+  grid-template-columns: minmax(0, 1.3fr) minmax(260px, 380px);
+}
+
+.hero-founder h1 {
+  max-width: none;
+  font-size: clamp(3.4rem, 9vw, 7.4rem);
+}
+
+.hero-founder h1,
+.hero-founder h1.is-split .wi {
+  text-shadow: none;
+}
+
+.hero-founder h1 .w {
+  filter: drop-shadow(0 0 28px rgba(125, 195, 255, 0.28));
+}
+
+.hero-founder .hero-copy {
+  max-width: 34ch;
+  margin-top: 1.7rem;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+  font-weight: 550;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.hero-founder .hero-copy span {
+  display: block;
+  margin-top: 0.9rem;
+  color: var(--text-2);
+  font-family: var(--font-sans);
+  font-size: clamp(0.98rem, 1.3vw, 1.08rem);
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: 0;
+}
+
+.hero-ledger {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 600px;
+  margin: 2.8rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--lux-hair);
+}
+
+.hero-ledger div {
+  padding: 0 clamp(1rem, 2.4vw, 1.8rem);
+  border-left: 1px solid var(--line);
+}
+
+.hero-ledger div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.hero-ledger dt {
+  color: var(--text-3);
+  font-size: 0.64rem;
+  font-weight: 650;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+}
+
+.hero-ledger dd {
+  margin: 0.35rem 0 0;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.4vw, 1.14rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.hero-profile {
+  padding: 0.6rem;
+  border-radius: var(--radius-lg);
+  animation: profile-in 1.8s var(--ease-lux) 0.45s both;
+  box-shadow: inset 0 1px 0 var(--glass-hi), 0 0 0 1px rgba(125, 195, 255, 0.08), 0 30px 90px -30px rgba(86, 140, 255, 0.55), var(--glass-shadow);
+}
+
+.hero-profile img {
+  aspect-ratio: 4 / 5;
+  border-radius: calc(var(--radius-lg) - 8px);
+}
+
+.hero-profile figcaption {
+  padding: 0.9rem 0.45rem 0.35rem;
+}
+
+.hero-profile-role {
+  font-size: 0.7rem;
+  font-weight: 650;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* Hero photograph: opens like a shutter, then drifts slowly */
+@keyframes hero-unveil {
+  from {
+    clip-path: inset(7% 6% 7% 6% round 28px);
+    opacity: 0;
+  }
+
+  to {
+    clip-path: inset(0 0 0 0 round 0);
+    opacity: 1;
+  }
+}
+
+@keyframes slow-drift {
+  from {
+    scale: 1;
+  }
+
+  to {
+    scale: 1.09;
+  }
+}
+
+.hero-home .hero-bg {
+  animation: hero-unveil 2s var(--ease-lux) both;
+}
+
+.hero-bg img {
+  animation: slow-drift 34s ease-in-out infinite alternate;
+}
+
+.intro-pending .hero-home .hero-bg {
+  animation-play-state: paused;
+}
+
+/* ---------- Ticker: focus areas drifting past ---------- */
+.ticker {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.1rem, 2.4vw, 1.7rem) 0;
+  border-block: 1px solid var(--line);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  animation: marquee 60s linear infinite;
+}
+
+.ticker:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+.ticker-group {
+  display: flex;
+  align-items: center;
+}
+
+.ticker-group span {
+  padding: 0 clamp(1.1rem, 2.2vw, 1.8rem);
+  color: var(--text-2);
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.8vw, 2.2rem);
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+/* every other phrase is hollow, outlined in ice */
+.ticker-group span:nth-child(4n + 3) {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--accent-ink);
+}
+
+.ticker-group i {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  background: var(--orange);
+  box-shadow: 0 0 12px var(--orange);
+  rotate: 45deg;
+}
+
+/* ---------- Aura: breathing glow + slow-turning propellers (added by main.js) ---------- */
+.aura {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  color: #8fcfff;
+  pointer-events: none;
+}
+
+.aura-glow {
+  position: absolute;
+  border-radius: 50%;
+  animation: aura-breathe 16s ease-in-out infinite alternate;
+}
+
+.aura-glow-a {
+  top: 28vh;
+  left: -18vmax;
+  width: 58vmax;
+  height: 58vmax;
+  background: radial-gradient(circle, rgba(86, 140, 255, 0.3), rgba(86, 140, 255, 0.08) 40%, transparent 68%);
+}
+
+.aura-glow-b {
+  top: -16vmax;
+  right: -16vmax;
+  width: 52vmax;
+  height: 52vmax;
+  background: radial-gradient(circle, rgba(125, 195, 255, 0.26), rgba(125, 195, 255, 0.06) 42%, transparent 68%);
+  animation-delay: -8s;
+}
+
+.aura-glow-c {
+  right: 10vw;
+  bottom: -24vmax;
+  width: 46vmax;
+  height: 46vmax;
+  background: radial-gradient(circle, rgba(127, 220, 255, 0.18), transparent 66%);
+  animation-delay: -4s;
+  animation-duration: 20s;
+}
+
+@keyframes aura-breathe {
+  from {
+    opacity: 0.55;
+    scale: 0.92;
+  }
+
+  to {
+    opacity: 1;
+    scale: 1.08;
+  }
+}
+
+.aura-prop {
+  position: absolute;
+  aspect-ratio: 1;
+  opacity: 0.27;
+  filter: drop-shadow(0 0 6px rgba(143, 207, 255, 0.9)) drop-shadow(0 0 22px rgba(86, 140, 255, 0.55));
+}
+
+.aura-prop-a {
+  right: -16vmax;
+  bottom: -20vmax;
+  width: min(72vmax, 980px);
+}
+
+.aura-prop-b {
+  top: 6vh;
+  left: -15vmax;
+  width: min(42vmax, 560px);
+  opacity: 0.18;
+}
+
+.aura-prop svg {
+  width: 100%;
+  height: 100%;
+  rotate: var(--prop-turn, 0deg);
+  animation: prop-spin 70s linear infinite;
+  will-change: transform;
+}
+
+.aura-prop-b svg {
+  animation-duration: 110s;
+  animation-direction: reverse;
+}
+
+/* the shimmering "prop disc" you see when blades are at speed */
+.aura-disc {
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(143, 207, 255, 0.5) 16deg,
+    transparent 40deg 120deg,
+    rgba(143, 207, 255, 0.5) 136deg,
+    transparent 160deg 240deg,
+    rgba(143, 207, 255, 0.5) 256deg,
+    transparent 280deg 360deg
+  );
+  -webkit-mask-image: radial-gradient(circle, transparent 12%, #000 14%, #000 60%, transparent 71%);
+  mask-image: radial-gradient(circle, transparent 12%, #000 14%, #000 60%, transparent 71%);
+  opacity: 0.35;
+  animation: prop-spin 4.5s linear infinite;
+}
+
+@keyframes prop-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+:root[data-theme="light"] .aura {
+  color: #2f78d0;
+}
+
+:root[data-theme="light"] .aura-prop {
+  opacity: 0.12;
+  filter: none;
+}
+
+:root[data-theme="light"] .aura-glow {
+  opacity: 0.7;
+}
+
+@media (max-width: 900px) {
+  .hero-home .hero-content {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-founder h1 {
+    font-size: clamp(3rem, 14vw, 5rem);
+  }
+
+  .hero-profile {
+    animation: profile-in 1.4s var(--ease-lux) 0.35s both;
+  }
+
+  .aura-prop-a {
+    right: -40vmax;
+    bottom: -30vmax;
+    width: 110vmax;
+  }
+
+  .aura-prop-b {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-ledger {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .hero-ledger div {
+    padding: 0;
+    border-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track,
+  .aura-prop svg,
+  .aura-disc,
+  .aura-glow {
+    animation: none;
+  }
+
+  .ticker-group[aria-hidden="true"] {
+    display: none;
+  }
+
+  .js .section-heading-row::after {
+    scale: 1 1;
+  }
+}
+
+@media print {
+  .ticker,
+  .aura {
+    display: none;
+  }
+}
+
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   html {

@@ -189,6 +189,27 @@
     });
   }
 
+  /* ---------- Aura: breathing glow + slow-turning propellers ---------- */
+  const propeller = (id) =>
+    `<svg viewBox="-210 -210 420 420" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">` +
+    `<circle r="205" stroke-dasharray="1.2 8.8" opacity=".8"/>` +
+    `<circle r="194" opacity=".35"/>` +
+    `<circle r="128" stroke-dasharray="3 11" opacity=".4"/>` +
+    `<g id="${id}"><path d="M7 -22C36 -62 54 -134 31 -187C23 -199 5 -199 -4 -187C-21 -141 -23 -70 -7 -22Z"/>` +
+    `<path d="M2 -32C17 -82 27 -140 15 -183" opacity=".55"/>` +
+    `<path d="M-3 -60L17 -64M-6 -110L22 -116M-4 -150L22 -156" opacity=".35"/></g>` +
+    `<use href="#${id}" transform="rotate(120)"/><use href="#${id}" transform="rotate(240)"/>` +
+    `<circle r="26"/><circle r="16" opacity=".6"/><circle r="4" fill="currentColor"/>` +
+    `</svg>`;
+  const aura = document.createElement("div");
+  aura.className = "aura";
+  aura.setAttribute("aria-hidden", "true");
+  aura.innerHTML =
+    '<div class="aura-glow aura-glow-a"></div><div class="aura-glow aura-glow-b"></div><div class="aura-glow aura-glow-c"></div>' +
+    `<div class="aura-prop aura-prop-a"><span class="aura-disc"></span>${propeller("aura-blade-a")}</div>` +
+    `<div class="aura-prop aura-prop-b"><span class="aura-disc"></span>${propeller("aura-blade-b")}</div>`;
+  document.body.prepend(aura);
+
   /* ---------- Scroll effects (single rAF-throttled handler) ---------- */
   const progressBar = document.querySelector(".scroll-progress");
   let scrollFrame = null;
@@ -207,6 +228,10 @@
     }
     if (!motionQuery.matches && y < window.innerHeight * 1.5) {
       root.style.setProperty("--scroll-y", String(Math.round(y)));
+    }
+    if (!motionQuery.matches) {
+      /* scrolling gives the propellers an extra push */
+      aura.style.setProperty("--prop-turn", `${(y * 0.08).toFixed(1)}deg`);
     }
   };
 
@@ -495,7 +520,7 @@
       hero.addEventListener("pointerleave", () => spot.classList.remove("is-on"));
     });
 
-    document.querySelectorAll(".hero-actions .button, .cta-band .button, .contact-list .button").forEach((button) => {
+    document.querySelectorAll(".hero-actions .button, .cta-band .button, .contact-list .button, .section-heading-row .button").forEach((button) => {
       button.addEventListener("pointermove", (event) => {
         const rect = button.getBoundingClientRect();
         const dx = (event.clientX - (rect.left + rect.width / 2)) / rect.width;
